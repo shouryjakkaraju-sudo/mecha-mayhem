@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MECHA MAYHEM</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; overflow: hidden;
+    background: #000; color: #fff;
+    font-family: 'Courier New', monospace;
+    user-select: none;
+  }
+  #hud {
+    position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  }
+  .panel {
+    position: absolute; background: rgba(0,0,0,0.55);
+    border: 2px solid #00ffe7; padding: 8px 12px;
+    font-size: 14px; text-shadow: 0 0 6px #00ffe7;
+    box-shadow: 0 0 18px rgba(0,255,231,0.4);
+  }
+  #stats { top: 12px; left: 12px; }
+  #abilities { top: 12px; right: 12px; text-align: right; }
+  #bossBar { bottom: 12px; left: 50%; transform: translateX(-50%); width: 60%; text-align: center; }
+  #crosshair {
+    position: absolute; left: 50%; top: 50%;
+    width: 22px; height: 22px; transform: translate(-50%, -50%);
+    border: 2px solid #00ffe7; border-radius: 50%;
+    box-shadow: 0 0 10px #00ffe7;
+  }
+  #crosshair::before, #crosshair::after {
+    content: ''; position: absolute; background: #00ffe7;
+  }
+  #crosshair::before { left: 50%; top: -6px; width: 2px; height: 6px; transform: translateX(-50%); }
+  #crosshair::after  { left: 50%; bottom: -6px; width: 2px; height: 6px; transform: translateX(-50%); }
+  #message {
+    position: absolute; top: 35%; width: 100%; text-align: center;
+    font-size: 38px; letter-spacing: 4px; color: #ffcc00;
+    text-shadow: 0 0 18px #ff5500;
+    transition: opacity 0.4s;
+  }
+  #help {
+    position: absolute; bottom: 12px; left: 12px; font-size: 12px;
+    color: #aaa; line-height: 1.5;
+  }
+  .bar { height: 14px; border: 1px solid #00ffe7; margin: 4px 0; position: relative; background: rgba(0,0,0,0.6); }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #00ffe7, #00aaff); transition: width 0.15s; }
+  .bar.hp > div { background: linear-gradient(90deg, #ff3355, #ffaa00); }
+  .bar.energy > div { background: linear-gradient(90deg, #00ffe7, #aa00ff); }
+  .bar.boost > div { background: linear-gradient(90deg, #ffff00, #ff5500); }
+  .key { display: inline-block; padding: 1px 6px; border: 1px solid #00ffe7; margin: 0 2px; }
+  #killCount { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 20px; color: #ff5555; text-shadow: 0 0 8px #ff0000; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="stats" class="panel">
+    <div>HEALTH <div class="bar hp"><div id="hpBar" style="width:100%"></div></div></div>
+    <div>ENERGY <div class="bar energy"><div id="energyBar" style="width:100%"></div></div></div>
+    <div>BOOST  <div class="bar boost"><div id="boostBar" style="width:100%"></div></div></div>
+    <div id="weaponName">WEAPON: BLASTER</div>
+  </div>
+  <div id="abilities" class="panel">
+    <div>[1] MISSILE BARRAGE <span id="ammo1">∞</span></div>
+    <div>[2] SHOCK PULSE   <span id="ammo2">3</span></div>
+    <div>[3] TIME SLOW     <span id="ammo3">2</span></div>
+    <div>[4] HEAL DRONE    <span id="ammo4">1</span></div>
+  </div>
+  <div id="bossBar" class="panel" style="display:none">
+    <div id="bossName">⚠ BOSS INCOMING ⚠</div>
+    <div class="bar hp"><div id="bossHp" style="width:100%"></div></div>
+  </div>
+  <div id="killCount">KILLS: 0</div>
+  <div id="message">MECHA MAYHEM</div>
+  <div id="help" class="panel">
+    <div><span class="key">WASD</span> move · <span class="key">SHIFT</span> boost · <span class="key">SPACE</span> jump</div>
+    <div><span class="key">MOUSE</span> aim · <span class="key">LMB</span> shoot · <span class="key">RMB</span> alt-fire</div>
+    <div><span class="key">1-4</span> abilities · <span class="key">Q/E</span> switch weapon · <span class="key">R</span> reload</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
